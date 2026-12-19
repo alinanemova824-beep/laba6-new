@@ -1,0 +1,47 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f4f7f6; /* Мягкий светло-серый фон */
+  color: #333;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased; /* Делает текст более четким */
+}
+
+/* Обертка для прижатия футера к низу */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Основной контент */
+.content {
+  flex: 1; 
+  padding: 30px 20px;
+  max-width: 1200px; /* Ограничиваем ширину контента для красоты */
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Стилизация полосы прокрутки (для Chrome, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fce7f3; /* Светло-розовый фон */
+}
+::-webkit-scrollbar-thumb {
+  background: #f472b6; /* Розовый ползунок */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899; /* Темнее при наведении */
+}

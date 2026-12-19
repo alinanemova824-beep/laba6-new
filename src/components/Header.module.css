@@ -1,0 +1,89 @@
+/* src/components/Header.module.css */
+
+.header {
+  /* Глубокий, благородный темно-розовый (бархатный) цвет фона */
+  background-color: #831843; 
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  /* Тень в тон фона, чтобы шапка выделялась */
+  box-shadow: 0 4px 15px rgba(131, 24, 67, 0.3); 
+}
+
+/* Контейнер для картинки и текста */
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Расстояние между картинкой и текстом */
+}
+
+/* Стили для самой картинки */
+.logoImg {
+  width: 40px; 
+  height: 40px; 
+  object-fit: contain;
+}
+
+.logoText {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  /* Легкий розовый оттенок для текста логотипа, чтобы он не сливался */
+  color: #fdf2f8; 
+}
+
+/* Блок навигации */
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  color: #fbcfe8; /* Светло-розовый цвет для неактивных ссылок */
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: color 0.3s ease, transform 0.2s ease;
+  padding: 5px 0;
+}
+
+/* Эффект при наведении на ссылку */
+.nav a:hover {
+  color: #ffffff; /* Белый цвет при наведении */
+  transform: translateY(-2px); /* Легкое поднятие вверх */
+}
+
+/* Активная ссылка (если захочешь добавить логику выделения текущей страницы) */
+.nav a.active {
+  color: #ffffff;
+  border-bottom: 2px solid #ec4899;
+}
+
+/* =========================================
+   Адаптивность для мобильных телефонов
+   ========================================= */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  .logoContainer {
+    justify-content: center;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .nav a {
+    font-size: 1rem;
+  }
+}

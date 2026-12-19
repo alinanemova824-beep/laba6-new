@@ -1,0 +1,246 @@
+/* src/pages/Movies.module.css */
+
+/* Контейнер страницы */
+.container {
+  padding: 20px 0;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container h2 {
+  margin-bottom: 10px;
+  color: #831843; 
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 1.2rem;
+  color: #be185d; 
+  font-weight: 600;
+}
+
+/* --- Сетка карточек --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* --- Сама карточка --- */
+.card {
+  background: #ffffff;
+  border-radius: 16px; 
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.1); 
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(236, 72, 153, 0.1);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(236, 72, 153, 0.25);
+}
+
+/* --- Контейнер для постера (фиксирует размер) --- */
+.imageContainer {
+  width: 100%;
+  height: 350px; /* Жесткая высота для всех картинок */
+  position: relative;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fdf2f8; 
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Заполняет контейнер без искажений */
+}
+
+/* Заглушка (если нет картинки) */
+.noPoster {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #be185d;
+  font-weight: 600;
+  position: absolute; 
+  top: 0;
+  left: 0;
+}
+
+/* --- Текст в карточке --- */
+.card h3 {
+  margin-bottom: 8px;
+  color: #be185d; 
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card p {
+  margin-bottom: 4px;
+  color: #4a5568;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+/* --- Панель поиска --- */
+.controls {
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.1); 
+  margin-bottom: 40px;
+  border: 1px solid rgba(236, 72, 153, 0.15);
+}
+
+.searchForm {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 14px 20px;
+  border: 2px solid #fbcfe8; 
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s;
+  background-color: #fdf2f8; 
+}
+
+.searchInput:focus {
+  border-color: #ec4899; 
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+}
+
+.searchBtn {
+  padding: 14px 30px;
+  background-color: #ec4899; 
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.searchBtn:hover {
+  background-color: #db2777; 
+}
+
+.searchBtn:active {
+  transform: scale(0.98);
+}
+
+/* Категории */
+.categories {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.categories span {
+  font-weight: 600;
+  color: #831843;
+  margin-right: 5px;
+}
+
+.categories button {
+  padding: 8px 18px;
+  background-color: #fdf2f8; 
+  border: 1px solid #fbcfe8;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  color: #be185d; 
+  font-weight: 500;
+}
+
+.categories button:hover {
+  background-color: #ec4899;
+  color: white;
+  border-color: #ec4899;
+  box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+}
+
+/* --- Кнопка "Показать еще" --- */
+.loadMoreContainer {
+  text-align: center;
+  margin: 50px 0 20px 0;
+}
+
+.loadMoreBtn {
+  padding: 14px 40px;
+  background-color: #831843; 
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(131, 24, 67, 0.2);
+}
+
+.loadMoreBtn:hover {
+  background-color: #be185d; 
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(131, 24, 67, 0.3);
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ
+   ========================================= */
+@media (max-width: 600px) {
+  .searchForm {
+    flex-direction: column;
+  }
+  
+  .searchBtn {
+    width: 100%;
+  }
+
+  .categories {
+    justify-content: center;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+  }
+
+  /* Уменьшаем высоту картинок на телефонах */
+  .imageContainer {
+    height: 240px; 
+  }
+
+  .card {
+    padding: 10px;
+  }
+  
+  .card h3 {
+    font-size: 1rem;
+  }
+}

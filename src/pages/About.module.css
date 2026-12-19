@@ -1,0 +1,104 @@
+/* src/pages/About.module.css */
+
+.aboutContainer {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.aboutCard {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 20px;
+  /* Мягкая розовая тень */
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.15);
+  max-width: 800px;
+  width: 100%;
+  border: 1px solid rgba(236, 72, 153, 0.1); /* Легкая розовая рамка */
+}
+
+.title {
+  font-size: 2.5rem;
+  color: #831843; /* Темно-розовый цвет */
+  margin-bottom: 20px;
+  font-weight: 800;
+  /* Розовая полоса под заголовком */
+  border-bottom: 3px solid #ec4899; 
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 1.4rem;
+  color: #be185d; /* Насыщенный розовый для подзаголовков */
+  margin-top: 30px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #4a5568;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* Стили для списка технологий */
+.techList {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.techList li {
+  font-size: 1.05rem;
+  color: #4a5568;
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+}
+
+/* Розовая точка перед каждым пунктом */
+.techList li::before {
+  content: "•";
+  color: #ec4899; 
+  font-size: 1.5rem;
+  position: absolute;
+  left: 0;
+  top: -4px;
+}
+
+.techList span {
+  font-weight: 600;
+  color: #1a202c;
+}
+
+/* Блок с данными о студенте */
+.footerInfo {
+  margin-top: 40px;
+  padding-top: 20px;
+  /* Розовая разделительная линия */
+  border-top: 1px solid #fbcfe8; 
+  display: flex;
+  justify-content: space-between;
+  color: #831843; /* Темно-розовый текст */
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Адаптивность для телефонов */
+@media (max-width: 600px) {
+  .aboutCard {
+    padding: 25px 20px;
+  }
+  .title {
+    font-size: 2rem;
+  }
+  .subtitle {
+    font-size: 1.2rem;
+  }
+  .footerInfo {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

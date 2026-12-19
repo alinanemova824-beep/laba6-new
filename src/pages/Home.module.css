@@ -1,0 +1,81 @@
+/* src/pages/Home.module.css */
+
+.homeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh; /* Занимает 60% высоты экрана */
+  padding: 20px;
+}
+
+.heroCard {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 20px;
+  /* Мягкая розовая тень вместо серой */
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.15); 
+  text-align: center;
+  max-width: 800px; 
+  width: 100%;
+  border: 1px solid rgba(236, 72, 153, 0.1); /* Легкая розовая рамка */
+}
+
+.title {
+  font-size: 3rem; /* Очень крупный заголовок */
+  color: #831843; /* Темно-розовый (бархатный) цвет */
+  margin-bottom: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Выделяем слово "КиноПоиск!" ярким розовым */
+.title span {
+  color: #ec4899; 
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #4a5568; /* Оставляем серым для читаемости */
+  margin-bottom: 40px;
+  line-height: 1.8;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mainButton {
+  display: inline-block;
+  padding: 16px 40px;
+  background-color: #ec4899; /* Яркая розовая кнопка */
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4); /* Розовое свечение */
+}
+
+.mainButton:hover {
+  background-color: #db2777; /* Темнее при наведении */
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5);
+}
+
+/* --- Адаптивность для телефонов --- */
+@media (max-width: 600px) {
+  .heroCard {
+    padding: 30px 20px;
+  }
+  .title {
+    font-size: 2rem;
+  }
+  .subtitle {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+  .mainButton {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}
